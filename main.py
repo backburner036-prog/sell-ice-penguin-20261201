@@ -23,6 +23,10 @@ def check_len(text, lo=1, hi=199):
     assert "\n" not in text and "\r" not in text, "entry must be one line"
     # No leading/trailing whitespace: stray spaces would pad the char count.
     assert text == text.strip(), "entry must not have leading/trailing whitespace"
+    # Judge criterion 4: the pitch must not lean on the snow/cold/fish
+    # jokes a hundred other lines will reach for — lock the fresh angle in.
+    for banned in ("snow", "cold", "fish"):
+        assert banned not in text.lower(), f"entry leans on {banned!r} cliche"
     return size
 
 
